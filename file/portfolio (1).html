@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Frontend Developer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060608;
+    --surface:#0d0d10;
+    --line:#232327;
+    --ink:#f4f3f6;
+    --muted:#8a8a90;
+    --faint:#4b4a50;
+
+    --chrome-a:#c9d6ff;
+    --chrome-b:#ffb8ec;
+    --chrome-c:#8affe0;
+    --y2k-pink:#ff5fb4;
+    --y2k-cyan:#4ce6ff;
+
+    --p01:#5b7cff;
+    --p02:#ff2e88;
+    --p03:#9b9eea;
+    --p04:#b8cf9a;
+
+    --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
+    --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+    --display:'Orbitron', var(--sans);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:2px solid var(--chrome-c); outline-offset:3px; }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 32px; }
+  @media (max-width:600px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- decorative sparkles ---------- */
+  .sparkle{
+    position:absolute;
+    font-size:14px;
+    color:var(--chrome-c);
+    opacity:0.7;
+    animation:twinkle 3.2s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.25; transform:scale(0.85) rotate(0deg); }
+    50%{ opacity:0.9; transform:scale(1.1) rotate(15deg); }
+  }
+  @media (prefers-reduced-motion:reduce){ .sparkle{ animation:none; } }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:30;
+    background:rgba(6,6,8,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    height:76px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--display);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    background:linear-gradient(100deg, var(--chrome-a), var(--chrome-b) 45%, var(--chrome-c));
+    background-size:220% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 6s linear infinite;
+  }
+  @keyframes shimmer{ to{ background-position:220% center; } }
+  @media (prefers-reduced-motion:reduce){ .logo{ animation:none; } }
+
+  .nav-links{ display:flex; gap:8px; }
+  .nav-links a{
+    font-size:13px;
+    color:var(--muted);
+    padding:8px 14px;
+    border-radius:999px;
+    transition:color .2s ease, background .2s ease;
+  }
+  .nav-links a:hover{ color:var(--ink); background:var(--surface); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 70px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--y2k-cyan);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:24px;
+  }
+  .eyebrow::before{
+    content:""; width:7px; height:7px; border-radius:50%;
+    background:var(--y2k-cyan); box-shadow:0 0 10px var(--y2k-cyan);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(38px, 7vw, 74px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    background:linear-gradient(115deg, var(--chrome-a) 0%, var(--chrome-b) 30%, var(--chrome-c) 55%, var(--chrome-a) 80%);
+    background-size:250% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 8s linear infinite;
+  }
+  @media (prefers-reduced-motion:reduce){ .hero h1{ animation:none; } }
+  .hero .sub{
+    font-family:var(--sans);
+    font-size:17px;
+    color:var(--muted);
+    margin-top:22px;
+    max-width:520px;
+  }
+  .hero .sub strong{ color:var(--ink); font-weight:600; }
+
+  .hero-links{ margin-top:34px; display:flex; gap:12px; flex-wrap:wrap; }
+  .glossy-btn{
+    position:relative;
+    overflow:hidden;
+    font-size:13px;
+    padding:12px 22px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .glossy-btn::after{
+    content:"";
+    position:absolute; top:0; left:-120%;
+    width:60%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition:left .5s ease;
+  }
+  .glossy-btn:hover{ color:var(--ink); border-color:var(--chrome-c); }
+  .glossy-btn:hover::after{ left:130%; }
+  .glossy-btn.primary{
+    color:#050505;
+    border-color:transparent;
+    background:linear-gradient(100deg, var(--chrome-a), var(--chrome-b), var(--chrome-c));
+    font-weight:700;
+  }
+
+  /* hero image placeholder */
+  .hero-frame{
+    margin-top:56px;
+    position:relative;
+    aspect-ratio:16/7;
+    border-radius:6px;
+    border:1px dashed var(--faint);
+    background:var(--surface);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .hero-frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(91,124,255,0.10), rgba(255,46,136,0.08), rgba(155,158,234,0.10));
+  }
+  .frame-label{
+    position:relative;
+    text-align:center;
+    color:var(--faint);
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+  }
+  .frame-label svg{ display:block; margin:0 auto 10px; opacity:0.6; }
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    overflow:hidden; white-space:nowrap;
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .marquee-track{ display:inline-flex; animation:scroll 24s linear infinite; padding:16px 0; }
+  .marquee-track span{
+    font-family:var(--mono); font-size:12px; color:var(--faint);
+    padding:0 24px; display:inline-flex; align-items:center; gap:24px;
+  }
+  .marquee-track span::after{ content:"✦"; color:var(--y2k-pink); font-size:10px; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .marquee-track{ animation:none; } }
+
+  /* ---------- work section ---------- */
+  .work{ padding:90px 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:20px; flex-wrap:wrap;
+  }
+  .section-head .tag{
+    font-family:var(--mono); font-size:12px; color:var(--y2k-cyan); letter-spacing:0.1em;
+  }
+  .section-head h2{ font-family:var(--display); font-size:26px; font-weight:700; margin-top:8px; }
+  .section-head p{ font-size:13px; color:var(--muted); max-width:280px; }
+
+  .row{
+    position:relative;
+    display:block;
+    padding:40px 0;
+    border-top:1px solid var(--line);
+    transition:background .2s ease;
+  }
+  .row:last-child{ border-bottom:1px solid var(--line); }
+  .row:hover{ background:var(--surface); }
+
+  .row-frame{
+    display:flex;
+    width:100%;
+    aspect-ratio:16/8;
+    border-radius:8px;
+    border:1px dashed var(--faint);
+    background:#0a0a0d;
+    position:relative;
+    overflow:hidden;
+    align-items:center; justify-content:center;
+    margin-bottom:26px;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .row:hover .row-frame{
+    border-color:var(--accent);
+    box-shadow:0 0 40px -10px var(--accent);
+  }
+  .row-frame span{
+    font-family:var(--mono); font-size:12px; color:var(--faint); text-align:center; padding:0 10px;
+  }
+  .row-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .4s ease;
+  }
+  .row:hover .row-frame img{ transform:scale(1.03); }
+
+  .row-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+
+  .row-01{ --accent:var(--p01); }
+  .row-02{ --accent:var(--p02); }
+  .row-03{ --accent:var(--p03); }
+  .row-04{ --accent:var(--p04); }
+
+  .row-body .meta{
+    display:flex; align-items:center; gap:10px; margin-bottom:10px;
+    font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.04em;
+  }
+  .row-body .meta .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+  }
+  .row-body h3{
+    font-family:var(--display);
+    font-size:19px; font-weight:700; letter-spacing:-0.005em; margin-bottom:10px;
+    color:var(--ink);
+  }
+  .row-body p{ font-size:13.5px; color:var(--muted); max-width:440px; }
+  .row-body .stack{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .row-body .stack span{
+    font-family:var(--mono); font-size:10.5px; color:var(--muted);
+    padding:3px 9px; border:1px solid var(--line); border-radius:999px;
+  }
+
+  .row-cta{
+    font-size:13px; font-weight:600; color:var(--ink);
+    display:inline-flex; align-items:center; gap:6px;
+    white-space:nowrap;
+  }
+  .row-cta svg{ transition:transform .2s ease; }
+  .row:hover .row-cta svg{ transform:translateX(4px); }
+
+  @media (max-width:760px){
+    .row-frame{ aspect-ratio:4/3; }
+    .row-content{ flex-direction:column; align-items:flex-start; }
+  }
+
+  /* ---------- about ---------- */
+  .about{ padding:80px 0; border-top:1px solid var(--line); }
+  .about .tag{ font-family:var(--mono); font-size:12px; color:var(--y2k-cyan); letter-spacing:0.1em; margin-bottom:20px; display:block; }
+  .about h2{ font-family:var(--display); font-size:30px; margin-bottom:20px; }
+  .about p{ font-size:15px; color:var(--muted); max-width:600px; }
+
+  /* ---------- contact ---------- */
+  .contact{ padding:90px 0; border-top:1px solid var(--line); text-align:center; position:relative; }
+  .contact .tag{ font-family:var(--mono); font-size:12px; color:var(--y2k-cyan); letter-spacing:0.1em; }
+  .contact h2{
+    font-family:var(--display); font-weight:900;
+    font-size:clamp(30px,5vw,52px); margin:18px 0 20px;
+    background:linear-gradient(115deg, var(--chrome-a), var(--chrome-b), var(--chrome-c));
+    background-size:220% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shimmer 7s linear infinite;
+  }
+  @media (prefers-reduced-motion:reduce){ .contact h2{ animation:none; } }
+  .contact p{ color:var(--muted); font-size:14px; max-width:460px; margin:0 auto 30px; }
+  .contact .socials{ display:flex; justify-content:center; gap:20px; font-family:var(--mono); font-size:13px; color:var(--muted); }
+  .contact .socials a:hover{ color:var(--ink); }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0; }
+  .footer-row{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--faint); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">portfolio</div>
+    <div class="nav-links">
+      <a href="#top">TOP</a>
+      <a href="#work">WORK</a>
+      <a href="#about">ABOUT ME</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="sparkle" style="top:20px; left:6%;">✦</span>
+    <span class="sparkle" style="top:80px; right:10%; animation-delay:.8s;">✧</span>
+    <span class="sparkle" style="top:220px; left:38%; animation-delay:1.6s;">★</span>
+
+    <div class="eyebrow">AVAILABLE FOR WORK</div>
+    <h1>HELLO,<br>I'M JUNGMIN CHOI.</h1>
+    <p class="sub">
+      <strong>프론트엔드 개발자</strong>입니다. React·Next.js로 실무형 서비스를 구현하고,
+      생성형 AI를 도구 삼아 브랜드 콘셉트부터 결과물까지 기획하는 작업을 함께 합니다.
+    </p>
+    <div class="hero-links">
+      <a href="#work" class="glossy-btn primary">Projects</a>
+      <a href="#contact" class="glossy-btn">Link</a>
+    </div>
+
+ 
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>REACT</span><span>NEXT.JS</span><span>JAVASCRIPT</span><span>FIGMA</span><span>GITHUB</span><span>NOTION</span><span>GENERATIVE AI</span><span>UI/UX</span>
+    <span>REACT</span><span>NEXT.JS</span><span>JAVASCRIPT</span><span>FIGMA</span><span>GITHUB</span><span>NOTION</span><span>GENERATIVE AI</span><span>UI/UX</span>
+  </div>
+</div>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">SELECTED WORK</span>
+        <h2>Projects</h2>
+      </div>
+      <p>サービス開発からブランド企画まで。
+<br>4つのプロジェクトをご紹介します。</p>
+    </div>
+
+    <!-- 이미지 자리: 각 row-frame 안에 프로젝트 썸네일을 넣으세요 -->
+    <div class="row row-01">
+      <!-- 이미지 자리: 직원 목록/등록 모달 화면 캡처를 넣으면 좋아요 -->
+      <a class="row-frame">
+        <img src="01emp.png" alt="">
+     </a>
+           <a class="row-frame">
+        <img src="01figma.png" alt="">
+     </a>
+      <div class="row-content">
+        <div class="row-body">
+          <div class="meta"><span class="dot"></span>2026 · WEB APP</div>
+          <h3>人事管理システム　【制作中】</h3>
+          <p>Excelベースの人事管理における非効率を解決する統合人事管理システム</p>
+          <div class="stack"><span>React</span><span>Next.js</span><span>Figma</span></div>
+        </div>
+        <a class="row-cta" href="https://github.com/uniunikurage/logitics_erp_pub">Read More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="row row-02">
+      <a class="row-frame" href="projects/neonrockOsaka.html">
+        <img src="neonrockOsaka.png" alt="NEON ROCK OSAKA 2026 포스터">
+      </a>      
+
+      <div class="row-content">
+        <div class="row-body">
+          <div class="meta"><span class="dot"></span>2026 · BRANDING</div>
+          <h3>NEON ROCK OSAKA 2026</h3>
+          <p>日本のロックフェスポスターの力強いタイポグラフィから着想を得た架空のブランド。生成AIを活用してラフ案を作成し、コンセプトに沿ってデザインを仕上げました。</p>
+          <div class="stack"><span>Figma</span><span>Generative AI</span></div>
+        </div>
+        <a class="row-cta" href="neonrockOsaka.html">Read More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="row row-03">
+      <a class="row-frame" href="" target="_blank">
+        <img src="03olive.png" alt="OLIVE YOUNG 앱 UI 개선 제안 표지">
+      </a>
+      <div class="row-content">
+        <div class="row-body">
+          <div class="meta"><span class="dot"></span>2026 · UX/UI</div>
+          <h3>OLIVE YOUNGアプリUIの改善提案</h3>
+          <p>配送方法選択フローのユーザビリティ課題を自ら発見し、 分析した個人プロジェクト。 他社比較をもとに、リデザインを提案しました。</p>
+          <div class="stack"><span>Figma</span><span>UX Research</span></div>
+        </div>
+        <a class="row-cta" href="https://app.notion.com/p/portfolio-39e881ec0eee8088ac3bf7ccd03d2039?p=65e881ec0eee83ff911f81736a9ed123&pm=s" target="_blank">Read More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="row row-04">
+      <a class="row-frame" href="projects/gaetgol-festival.html">
+        <img src="04poster.png" alt="시흥 갯골축제 포스터">
+      </a>
+      <div class="row-content">
+        <div class="row-body">
+          <div class="meta"><span class="dot"></span>2026 · BRANDING</div>
+          <h3>地域ブランディングプロジェクト</h3>
+          <p>地元「シフン」の魅力を伝えるための地域フェスティバルブランディング。Google Flowで映像素材を生成し、編集作業は自ら手がけました。</p>
+          <div class="stack"><span>Generative AI</span><span>CapCut</span></div>
+        </div>
+        <a class="row-cta" href="04.html">Read More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="row-links">
+    <a href="04.mp4" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    VIDEO
+    </a>
+
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="tag">ABOUT</span>
+    <h2>     はじめまして、チェ・ジョンミンと申します</h2>
+    <p>
+
+     韓国の大学で日本語を専攻しており、現在は大学でプログラミングを学んでおります。
+京都での留学生活を通じて、もっと生活してみたいという気持ちが強くなり、日本での就職を目指すようになりました。
+就職活動を進める中で、語学力だけでは不十分だと感じ、自分ならではの専門性を身につけたいと思い、プログラミングを学び始めました。
+HTML、CSS、JavaScriptを用いたフロントエンド開発ができます。また、Photoshop・Illustrator・Figmaを用いた基本的なデザイン制作ができます。
+    </p>
+    <!-- 이미지 자리: 프로필 사진을 원하면 이 섹션에 추가하세요 -->
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="sparkle" style="top:10px; left:20%;">✧</span>
+    <span class="sparkle" style="top:40px; right:18%; animation-delay:1.2s;">✦</span>
+    <span class="tag">GET IN TOUCH</span>
+    <h2>ユーザーに価値を届けるサービス開発に<br>これからも挑戦していきたい</h2>
+    <div class="socials">
+      <a href="https://github.com/uniunikurage" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://app.notion.com/p/portfolio-39e881ec0eee8088ac3bf7ccd03d2039?source=copy_link">NOTION</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Jungmin Choi. All rights reserved.</span>
+    <span>ver. 1.0.0</span>
+  </div>
+</footer>
+
+</body>
+</html>
